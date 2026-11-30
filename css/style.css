@@ -1,0 +1,309 @@
+/* Christmas Conundrum */
+/* css starting point with basic styling*/
+
+
+
+/* General*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f5f2eb;
+    color: #203c34;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Preserve element visibility controlled by JavaScript */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* Header */
+
+#game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    margin: 0;
+}
+
+
+/* Main */
+
+#game-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+
+/* Player Name Input Section */
+
+#player-input-container label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#player-name {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b8beb3;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#validation-message {
+    color: #b22222;
+    font-size: 14px;
+}
+
+#validation-message:empty {
+    margin: 0;
+}
+
+/* Invalid Input */
+
+#player-name[aria-invalid="true"] {
+    border-color: #b22222;
+}
+
+
+/* IMage */
+
+#image-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#story-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+
+/* Tooltip/Hover Effect */
+
+#image-tooltip {
+    padding: 10px;
+    background-color: #203c34;
+    color: white;
+    border-radius: 6px;
+}
+
+
+/* Story Content */
+
+/* 
+TODO: PARKER: Revisit the spacing between the expanded story content and the choice selections. Refine the appearance of the expandable summary and its relationship to the additional story content during final styling
+
+```
+Space between the additional story content and the first choice
+#story-content {
+    margin-bottom: 20px;
+}
+The margin-bottom controls the spacing between the entire story content container and the choices.
+
+Box surrounding the verbatim flowchart text
+#story-summary {
+    background-color: #e7e2d7;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+This controls the background color, internal spacing, rounded corners and text appearance of the expandable heading.
+```
+Expanded additional story content
+```
+#expanded-story-content {
+    padding: 0 20px;
+}
+This controls the indentation of the expanded paragraphs. Their vertical spacing currently comes from the browser's default paragraph margins.
+```
+*/
+
+#story-content {
+    margin-bottom: 20px;
+}
+
+#story-summary {
+    background-color: #e7e2d7;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#expanded-story-content {
+    padding: 0 20px;
+}
+
+
+/* Story Choices */
+
+#choice-container {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.story-choice {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+/* Visually hide native controls while retaining accessibility */
+
+.story-choice input,
+#sound-toggle {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background-color: white;
+    border: 1px solid #d5d8cf;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Selected choice appearance */
+
+.story-choice input:checked + .choice-label {
+    background-color: #203c34;
+    border-color: #203c34;
+    color: #d8bd91;
+}
+
+.story-choice input:checked + .choice-label .choice-arrow {
+    color: #d8bd91;
+}
+
+/* Keyboard focus indicators */
+
+.story-choice input:focus-visible + .choice-label,
+#sound-toggle:focus-visible + .sound-label {
+    outline: 2px solid #a51d2d;
+    outline-offset: 3px;
+}
+
+
+/* Navigation Controls */
+
+#navigation-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.primary-button {
+    background-color: #203c34;
+    color: #d8bd91;
+}
+
+.secondary-button {
+    background-color: transparent;
+    border-color: #b8beb3;
+    color: #53635b;
+}
+
+/* Next button positioned on the right */
+
+#next-button {
+    margin-left: auto;
+}
+
+/* Restart button centered on ending screen */
+
+#restart-button {
+    margin: auto;
+}
+
+/* Disabled button appearance */
+
+button:disabled {
+    background-color: #d7d7d0;
+    color: #777;
+    cursor: not-allowed;
+}
+
+
+/* Sound Controls */
+
+#sound-control {
+    position: relative;
+}
+
+.sound-label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sound-label span {
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* Progress Timeline */
+
+
+/* TODO: PARKER: Refine the progress indicator to include milestone markers, connecting lines, and a distinct appearance for the player's current position in the story. */
+
+#progress-timeline {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 10px 0;
+    list-style: none;
+    font-size: 14px;
+}
+
+#progress-timeline li {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    gap: 12px;
+}
+
+#progress-timeline li::after {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background-color: #203c34;
+}
