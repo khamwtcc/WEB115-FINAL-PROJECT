@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Conundrum</title>
+
+    <!-- External CSS -->
+    <!--PARKER: Will be working on this today-->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- External JavaScript -->
+    <script src="js/story.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- APPLICATION HEADER -->
+    <header id="game-header">
+
+        <h1>Christmas Conundrum</h1>
+
+        <!-- Sound Control -->
+        <!--I need to work on the sound button section more -->
+        <!-- JavaScript will need to support sound preference and cookie updates in order to meet the project requirements.  -->
+        <!-- My understanding is that CSS will style the speaker icons, while JavaScript will control which icon is visible, mute and unmute the audio, and maintain the user's sound preference. -->
+        <div id="sound-control">
+
+            <input type="checkbox"
+                   id="sound-toggle"
+                   aria-label="Sound effects"
+                   checked>
+
+            <label for="sound-toggle" class="sound-label">
+
+                <!-- Sound Enabled Icon -->
+                <span id="sound-on-icon" aria-hidden="true">
+
+                    <svg width="24" height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5">
+                        </polygon>
+
+                        <path d="M15 9a4 4 0 0 1 0 6"></path>
+                        <path d="M18 6a8 8 0 0 1 0 12"></path>
+
+                    </svg>
+
+                </span>    
+
+                <!-- Sound Disabled Icon -->
+                <span id="sound-off-icon" aria-hidden="true" hidden>
+
+                    <svg width="24" height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5">
+                        </polygon>
+
+                        <line x1="16" y1="9" x2="22" y2="15"></line>
+                        <line x1="22" y1="9" x2="16" y2="15"></line>
+
+                    </svg>
+
+                </span>
+
+            </label>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN APPLICATION -->
+    <main id="game-container">
+
+
+        <!-- PROGRESS TIMELINE -->
+        <!-- Dynamically generated story events and decisions -->
+        <section id="progress-section"
+                 aria-label="Story progress"
+                 hidden>
+
+            <ol id="progress-timeline">
+
+                <!-- JavaScript creates and appends timeline entries -->
+
+            </ol>
+
+        </section>
+
+
+        <!-- APPLICATION FORM -->
+        <!-- JASON AND KJAI:  JavaScript required for this section for validation and choice confirmation. See "novalidate attribute" on w3s for help with implementing this. -->
+        <form id="game-form" novalidate>
+
+
+            <!-- START SCREEN -->
+            <section id="start-screen">
+
+                <!-- Player/user is prompted to enter their name before proceeding. This will allow for a more personalized experience.-->
+                <!-- JASON AND KJAI: I'm currently working my way up from the bottom adding notes so you will see this mentioned below, but because of how we've chosen to meet the text input requirement, we will definitely need to utilize the space reserved for additional story content. Or alternatively, we will need to meet the text input requirement some other way.-->
+                <div id="player-input-container">
+
+                    <label for="player-name">
+                        Enter your name
+                    </label>
+
+                    <input type="text"
+                           id="player-name"
+                           name="playerName"
+                           placeholder="Your name"
+                           aria-describedby="validation-message"
+                           required>
+
+                    <!-- Display validation messages when necessary -->
+                    <!-- aria-live="polite" "tells assistive technologies to wait until the user is idle or finishes current screen reader output before reading dynamic text changes aloud. Unlike aria-live="assertive", it does not cut off what the user is currently hearing." This seems like the best option to me. Any thoughts? -->
+                    <p id="validation-message"
+                       aria-live="polite"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- REUSABLE STORY IMAGE -->
+            <!-- JavaScript updates the image source and description -->
+            <!-- JASON AND KJAI: Displaying images this way is new to me, I'm fairly confident when not using JavaScript, so I'm hoping this won't be too much different. I plan to source images and sounds today. We'll definitely need to talk about this though. -->
+            <div id="image-container" hidden>
+
+                <img id="story-image"
+                     src="assets/images/christmas-gathering.png"
+                     alt="Family Christmas gathering"
+                     aria-describedby="image-tooltip"
+                     tabindex="0">
+
+                <!-- Image hover hint or humorous description -->
+                <!-- JASON AND KJAI: This is just one of the many ways we can meet the project requirements. I know this is something we didn't discuss so if you had something else in mind, I'm totally open to that. I'm just putting it here for now to check a box. -->
+                <div id="image-tooltip"
+                     role="tooltip"
+                     hidden>
+
+                    Placeholder image description or hint.
+
+                </div>
+
+            </div>
+
+
+            <!-- REUSABLE STORY SCREEN -->
+            <!-- JASON AND KJAI: MY UNDERSTANDING IS THAT THIS IS HOW WE ARE MEANT TO DISPLAY THE DIFFERENT PAGES RATHER THAN USING MULTIPLE .HTML PAGES TO ACCOMPLISH IT -->
+            <!-- Will also be used to display consequences and endings -->
+            <section id="story-screen" hidden>
+
+
+                <!-- STORY CONTENT -->
+                <div id="story-content">
+
+                    <!-- Expandable story details -->
+                    <details id="story-details">
+
+                        <!-- Essential text from the flowchart - This will most likely be verbatim from the flow chart-->
+                        <summary id="story-summary">
+                            Placeholder verbatim flowchart text.
+                        </summary>
+
+                        <!-- Additional story content can be added here - this will allow us to elaborate on the content making it read more like a book or short story -->
+                        <div id="expanded-story-content">
+
+                            <p id="paragraph1">
+                                Placeholder additional story content.
+                            </p>
+
+                            <p id="paragraph2">
+                                Placeholder additional story content.
+                            </p>
+
+                            <p id="paragraph3">
+                                Placeholder additional story content.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+
+                <!-- STORY CHOICES -->
+                <!-- Radio inputs will be visually hidden using CSS to achieve the button choice selection-->
+                <fieldset id="choice-container"
+                          aria-label="Story choices"
+                          hidden
+                          disabled>
+
+                    <!-- Choice One -->
+                    <div class="story-choice">
+
+                        <input type="radio"
+                               id="choice1"
+                               name="story-choice"
+                               value="choice1">
+
+                        <label for="choice1"
+                               class="choice-label">
+
+                            <span id="choice1-label">
+                                Placeholder choice one
+                            </span>
+
+                            <span class="choice-arrow"
+                                  aria-hidden="true">
+                                &#8594;
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Choice Two -->
+                    <div class="story-choice">
+
+                        <input type="radio"
+                               id="choice2"
+                               name="story-choice"
+                               value="choice2">
+
+                        <label for="choice2"
+                               class="choice-label">
+
+                            <span id="choice2-label">
+                                Placeholder choice two
+                            </span>
+
+                            <span class="choice-arrow"
+                                  aria-hidden="true">
+                                &#8594;
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+            </section>
+
+
+            <!-- NAVIGATION CONTROLS -->
+            <div id="navigation-controls">
+
+
+                <!-- Back button should be styled as secondary navigation -->
+                <button type="button"
+                        id="back-button"
+                        class="secondary-button"
+                        hidden>
+
+                    Back
+
+                </button>
+
+
+                <!-- Next button used for 'Name Submission' and on choice confirmation -->
+                <button type="submit"
+                        id="next-button"
+                        class="primary-button"
+                        disabled>
+
+                    Next
+
+                </button>
+
+
+                <!-- Restart button will be visible when story ends OR once user reaches one of the four gift-giving states -->
+                <button type="button"
+                        id="restart-button"
+                        class="primary-button"
+                        hidden>
+
+                    Restart
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- AUDIO PLAYBACK -->
+    <!-- JavaScript assigns and plays the applicable sound effect -->
+    <!-- PARKER: Source MP3 files - I will be working on this today-->
+    <!-- JASON/KJAI: Use JavaScript to assign the appropriate MP3 file -->
+    <audio id="story-audio" preload="none"></audio>
+
+
+</body>
+
+</html>
