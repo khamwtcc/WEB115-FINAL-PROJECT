@@ -55,8 +55,27 @@ h1 {
     display: block;
     margin-bottom: 8px;
 }
+#player-input-container {
+    margin-bottom: 20px;
+}
+
+#player-status-container label {
+    display: block;
+    margin-bottom: 8px;
+}
+#player-status-container {
+    margin-top: 20px;
+}
 
 #player-name {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b8beb3;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#status {
     width: 100%;
     padding: 12px;
     border: 1px solid #b8beb3;
@@ -300,7 +319,7 @@ button:disabled {
     gap: 12px;
 }
 
-#progress-timeline li::after {
+#progress-timeline li:not(:last-child)::after {
     content: "";
     display: inline-block;
     width: 30px;

@@ -92,13 +92,12 @@
         <!-- PROGRESS TIMELINE -->
         <!-- Dynamically generated story events and decisions -->
         <section id="progress-section"
-                 aria-label="Story progress"
-                 hidden>
+                 aria-label="Story progress">
 
             <ol id="progress-timeline">
 
                 <!-- JavaScript creates and appends timeline entries -->
-
+                <li>Start</li>
             </ol>
 
         </section>
@@ -126,14 +125,26 @@
                            placeholder="Your name"
                            aria-describedby="validation-message"
                            required>
-
+                    
                     <!-- Display validation messages when necessary -->
                     <!-- aria-live="polite" "tells assistive technologies to wait until the user is idle or finishes current screen reader output before reading dynamic text changes aloud. Unlike aria-live="assertive", it does not cut off what the user is currently hearing." This seems like the best option to me. Any thoughts? -->
                     <p id="validation-message"
                        aria-live="polite"></p>
 
                 </div>
+                <div id="player-status-container">
 
+                    <label for="status">
+                        Enter relationship status for the story:
+                    </label>
+                    
+                    <select id="status" name="status">
+                        <option value="" disabled selected>-- Select an option --</option>
+                        <option value="S">Single</option>
+                        <option value="M">Married</option>
+                        <option value="MC">Married With Children</option>
+                    </select>
+                </div>
             </section>
 
 
