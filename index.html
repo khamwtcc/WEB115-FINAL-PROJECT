@@ -109,7 +109,7 @@
 
 
             <!-- START SCREEN -->
-            <section id="start-screen">
+            <section id="start-screen" name="start">
 
                 <!-- Player/user is prompted to enter their name before proceeding. This will allow for a more personalized experience.-->
                 <!-- JASON AND KJAI: I'm currently working my way up from the bottom adding notes so you will see this mentioned below, but because of how we've chosen to meet the text input requirement, we will definitely need to utilize the space reserved for additional story content. Or alternatively, we will need to meet the text input requirement some other way.-->
@@ -138,7 +138,7 @@
                         Enter relationship status for the story:
                     </label>
                     
-                    <select id="status" name="status">
+                    <select id="status" name="status" required>
                         <option value="" disabled selected>-- Select an option --</option>
                         <option value="S">Single</option>
                         <option value="M">Married</option>
@@ -152,9 +152,8 @@
             <!-- JavaScript updates the image source and description -->
             <!-- JASON AND KJAI: Displaying images this way is new to me, I'm fairly confident when not using JavaScript, so I'm hoping this won't be too much different. I plan to source images and sounds today. We'll definitely need to talk about this though. -->
             <div id="image-container" hidden>
-
+                <!-- src="assets/images/christmas-gathering.png" -->
                 <img id="story-image"
-                     src="assets/images/christmas-gathering.png"
                      alt="Family Christmas gathering"
                      aria-describedby="image-tooltip"
                      tabindex="0">
@@ -171,18 +170,32 @@
 
             </div>
 
-
             <!-- REUSABLE STORY SCREEN -->
+            <section id="story-screen" name="story" hidden>
+                
+                <!-- SCENE HEADING -->
+                <h1 id="scene-heading">
+
+                </h1>
+                
+
+                <!-- SCENE CONTENT -->
+                <p id="scene-content">
+
+                </p>
+
+            </section>
+
+            <!-- REUSABLE SELECTION SCREEN -->
             <!-- JASON AND KJAI: MY UNDERSTANDING IS THAT THIS IS HOW WE ARE MEANT TO DISPLAY THE DIFFERENT PAGES RATHER THAN USING MULTIPLE .HTML PAGES TO ACCOMPLISH IT -->
             <!-- Will also be used to display consequences and endings -->
-            <section id="story-screen" hidden>
-
+            <section id="selection-screen" name="selection" hidden>
 
                 <!-- STORY CONTENT -->
                 <div id="story-content">
 
                     <!-- Expandable story details -->
-                    <details id="story-details">
+                    <details id="selection-details">
 
                         <!-- Essential text from the flowchart - This will most likely be verbatim from the flow chart-->
                         <summary id="story-summary">
@@ -214,9 +227,7 @@
                 <!-- STORY CHOICES -->
                 <!-- Radio inputs will be visually hidden using CSS to achieve the button choice selection-->
                 <fieldset id="choice-container"
-                          aria-label="Story choices"
-                          hidden
-                          disabled>
+                          aria-label="Story choices">
 
                     <!-- Choice One -->
                     <div class="story-choice">
@@ -224,13 +235,14 @@
                         <input type="radio"
                                id="choice1"
                                name="story-choice"
-                               value="choice1">
+                               value="choice1"
+                               required>
 
                         <label for="choice1"
                                class="choice-label">
 
                             <span id="choice1-label">
-                                Placeholder choice one
+                               
                             </span>
 
                             <span class="choice-arrow"
@@ -249,13 +261,14 @@
                         <input type="radio"
                                id="choice2"
                                name="story-choice"
-                               value="choice2">
+                               value="choice2"
+                               required>
 
                         <label for="choice2"
                                class="choice-label">
 
                             <span id="choice2-label">
-                                Placeholder choice two
+                                
                             </span>
 
                             <span class="choice-arrow"
