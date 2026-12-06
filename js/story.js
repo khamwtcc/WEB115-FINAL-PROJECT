@@ -1,50 +1,394 @@
 // JSON Formatting for holding story chapter information.
+
+// Placeholder Definitions
+// [p_child] = "Son" or "Daughter" (depending on players gender)
+// [p_partner] = "Boyfriend" or "Girlfriend" (depending on players gender)
+// [p_gender] = "Her" or "Him" (Players gender)
+// [p_gender] = "He" or "She" (Players gender)
+// [p_sibling] = "Brother" or "Sister" (depending on players gender)
+// [pp_gender] = "He" or "She" (Opposite of players gender)
+// [sibling] = "Brother" or "Sister" (opposite of players gender)
+// [s_partner] = "Boyfriend" or "Girlfriend" (depending on players gender)
+// [s_gender] = "She" or "He" (opposite on players gender)
+// [sp_gender] = "Boyfriend" or "Girlfriend" (depending on players gender)
+
 const scenes = {
-    guest_decision: {
-        img: "assets/images/question_mark.png",
-        context: "Would you like to bring a 'special guest'?",
-        choice_one: "Bring the 'special guest'.",
-        choice_two: "Go Alone",
-        next: "scene_one"
-    },
     scene_one: {
         img: "assets/images/house.png",
         heading: "Scene 1: Arrival",
         context: {
-            start_text: "You pull into your parents' driveway, snow falling on the ground as you open the car door, breathing in the fresh, cold air. The Christmas lights are up, and it's the most festive time of the year.",  
-            no_guest: [
+            start_text: "You pull into your parents' driveway, snow falling on the ground as you open the car door, breathing in the fresh, cold air. The Christmas lights are up, and it's the most festive time of the year.",
+            lines_one: [
                 "Your mother opens the door.",
-                "'Welcome home, come on in get comfortable. Everyone is almost here…' She says, while giving you a hug.",
-                "You say hello to everyone and get settled, waiting for chaos to begin…"
+                "'Welcome home, come on in, get comfortable. Everyone is almost here…' She says, while giving you a hug.",
+                "You say hello to everyone and get settled, greeting family, friends, and your siblings partners."
             ],
-            with_children: [
+            lines_two: [
                 "Your mother opens the door.",
-                "'Welcome home, come on in get comfortable. Everyone is almost here…' She says, while giving you a hug.",
-                "'Cmon kids, say hi to your grandma' Your partner yells as the children come rushing in.",
-                "You say hello to everyone and get settled, waiting for chaos to begin…"
-            ],
-            guest: [
-                "Your mother opens the door.",
-                "Her eyes open wide as she gasps.",
-                "'Alright, and what are they doing here?' she says annoyed, staring at your friend.",
-                "Your sibling peeks from behind, an angry expression on their face, as they pull you aside.",
-                "'My new partner is here... why in the world would you bring my ex?' they yell in rage."
+                "'Welcome home, come on in, get comfortable. Everyone is almost here…' She says, while giving you a hug.",
+                "'And you must be their new [p_partner]?' she questions cheerfully, motioning for a hug",
+                "You say hello to everyone and get settled, greeting family, friends, and your siblings partners."
             ]
         },
-        next: {
-            guest: "guest_decisionA",
-            no_guest: "event_sceneA"
-        }
+        next: "starting_decision"
     },
-    guest_decisionA: {
-        img: "", 
-        context: "Your sibling furiously pulls you aside, asking why their ex is at the party. What do you do?",
-        possibilities: [
-            "Escalate the Situation",
-            "De-Escalate the Situation"
+    starting_decision: {
+        img: "assets/images/question_mark.png",
+        context: "Would you like to invite a 'special guest'?",
+        choice_one: "Bring the 'special guest'.",
+        choice_two: "Go Alone",
+        next: [
+            "guest_scene_one",
+            "drink_scene_one"
         ]
     },
-    event_sceneA: {
+    guest_scene_one: {
+        img: "",
+        heading: "Scene 2: The 'Special Guest",
+        context: {
+            start_text: "As things settle down, the sounds of friends and family chattering comes to a halt as there's an unexpected knock on the door.",
+            lines_one: [
+                "'Oh that's right!' You exclaim.",
+                "'I forgot to tell everyone but I invited my friend to the party, if that's all right?'",
+                "You ask politely, motioning to the door as everyone stares in confusion.",
+                "'The more the merrier' Your mother says as she opens the door, before slamming it shut in shock.",
+                "She turns to you, here eye's seething with rage. 'Of all people, why them?' she asks annoyed.",
+                "",
+                "Your [sibling] peeks out the window, an angry expression on [their] face, as they pull you aside.",
+                "'What is wrong with you? My new [p_partner] is here... why in the world would you invite my ex?' they yell in rage.",
+                "'Just because you're so lonely doesn't mean you have to pull a stunt like this just to get attention.'",
+                "'They screeches, furiously insulting you. 'This is why you're single, you're such a loser.'"
+            ],
+            lines_two: [
+                "'Oh that's right!' You exclaim.",
+                "'I forgot to tell everyone but I invited my friend to the party, if that's all right?'",
+                "You ask politely, as your [p_partner] rolls their eyes with a face palm.",
+                "'The more the merrier' Your mother says as she opens the door, before slamming it shut in shock.",
+                "She turns to you, here eye's seething with rage. 'Of all people, why them?' she asks annoyed.",
+                "",
+                "Your [sibling] peeks out the window, an angry expression on their face, as they pull you aside.",
+                "'What is wrong with you? My new [s_partner] is here... why in the world would you invite my ex?' they yell in rage.",
+                "'Just because your new [p_partner] is here, doesn't mean you have to pull a stunt for some sick pleasure.'",
+                "[s_gender] screeches, furiously insulting you. 'This is why you're unable to hold a relationship, you're just an idiot.'"
+            ]
+        },
+        next: "guest_decision_one"
+    },
+    guest_decision_one: {
+        img: "", 
+        context: "Your [sibling] furiously pulls you aside, asking why their ex is at the party. What do you do?",
+        choice_one: "Escalate the Situation",
+        choice_two: "De-Escalate the Situation",
+        next: [
+            "guest_scene_twoA",
+            "guest_scene_twoB"
+        ]
+    },
+    guest_scene_twoA: {
+        img: "",
+        heading: "Scene 2: Argument",
+        context: {
+            start_text: "Your [sibling] screams at you, constantly insulting you for your arrogance.",
+            lines_one: [
+                "You snap back instantly.",
+                "'Don't blame me for your ex being so much cooler than your current [s_partner].'",
+                "'[sp_gender] actually treated you right instead of being a lazy bum like your current one.'",
+                "You exclaim with offense. 'Besides lighten up a little would you? Your causing a scene'",
+                "Your mom attempts to split you up, 'Would you two just stop, it's Christmas', begging for you to get along.",
+                "",
+                "Your [sibling] pushes you away, throwing their hands up in anger.",
+                "'Get along? Not with this jerk, why do you always defend [p_gender]?', they question with tears forming in their eyes.",
+                "'Why can't we have one gathering without you being a toxic pest? Without you always being a nice [p_sibling] to me?'",
+                "They storm off to their old room to be alone, yelling in frustration 'Ridiculous!'"
+            ],
+            lines_two: [
+                "You snap back instantly.",
+                "'Don't blame me for your ex being so much cooler than your current [s_partner].'",
+                "'[sp_gender] actually treated you right instead of being a lazy bum like your current one.'",
+                "You exclaim with offense. 'Besides lighten up a little would you? Your causing a scene'",
+                "Your [p_partner] approaches, 'Please, calm down... we're so sorry', [pp_gender] apologizes on your behalf.",
+                "",
+                "Your [sibling] pushes you away, throwing their hands up in anger.",
+                "'Calm down? You know you don't have to defend [p_gender]?', [s_gender] cries with tears forming in their eyes.",
+                "'[p_gender2]'s always a toxic pest when our family gathers. Why can't you try to being a nice [p_sibling] to me for a change?'",
+                "They storm off to their old room to be alone, yelling in frustration 'Ridiculous!'"
+            ]
+        },
+        next: "guest_decision_twoA"
+    },
+    guest_decision_twoA: {
+        img: "", 
+        context: "Your [sibling] pushes you away, screaming and running to be alone.",
+        choice_one: "Let Guest In",
+        choice_two: "Apologize",
+        next: [
+            "guest_scene_threeA",
+            "guest_scene_threeB"
+        ]
+    },
+    guest_scene_threeA: {
+        img: "",
+        heading: "Scene 3: Ending",
+        context: {
+            start_text: "Your [sibling] storms off, screaming as they run away to be alone.",
+            lines_one: [
+                "Roll your eyes and chuckle.",
+                "'A little dramatic eh?', you scoff as [s_gender] storms off, opening the door.",
+                "'Come on in, ignore the tensity, you know them, being a drama queen as usual' you say as you shake their hand.",
+                "Your mom pushes the two of you outside, her hand on your shoulder as she tears up and says.",
+                "'Look, I think it's time for the two of you to leave... this entire evening is ruined thanks to you.'",
+                "",
+                "You look at her, depressed as you turn towards your car.",
+                "'Fine, if that's what you want... let's go hit up a bar or something.'",
+                "You pout, motioning to your friend to leave.",
+                "",
+                "You leave for the nearest bar, drinking the night away to forget your families problems."
+            ],
+            lines_two: [
+                "Roll your eyes and chuckle.",
+                "'A little dramatic eh?', you scoff as [s_gender] storms off, opening the door.",
+                "'Come on in, ignore the tensity, you know them, being a drama queen as usual' you say as you shake their hand.",
+                "Your partner pushes the two of you outside, their hand on your shoulder as they tear up and say.",
+                "'Look, I think I'm going to head out... if this is how you act towards your siblings, I can't imagine how you'd act with me.'",
+                "",
+                "You watch them, depressed as they turn away and take the car.",
+                "'Fine, if that's what you want...', you pout as you watch your [p_partner] leave. ",
+                "'Let's go hit up a bar or something. I don't need this. 'You sob, motioning to your friend to leave.",
+                "",
+                "You leave for the nearest bar, drinking the night away to forget your relational problems."
+            ]
+        },
+        next: "end_screen"
+    },
+    guest_scene_threeB: {
+        img: "",
+        heading: "Scene 3: Apologies",
+        context: {
+            start_text: "Your [sibling] storms off, screaming as they run away to be alone.",
+            lines_one: [
+                "You sigh in regret as you open the door and say with disappointment.",
+                "'Hey, I'm sorry for wasting your time, but I think you should leave'",
+                "You shut the door and look towards your angered mom, full of remorse..",
+                "'I'll go talk to them, I can make this right, I promise.' you claim walking to your [sibling]s room.",
+                "You knock on the door, 'Hey can I come in? they left and I wanted to apologize.'",
+                "",
+                "You walk into your [sibling]s room, sitting next to them on the bed",
+                "'Everything you said was true, I've been a horrible [p_sibling] to you and I'm so sorry'",
+                "You cry, begging for forgiveness. 'I know I can be tough to deal with and I wanna make things right...'",
+                "'Lets go back out, I got you a gift, I think you may like it.' You say, offering your hand to go back to the party.",
+                "",
+                "'You can be a bit much, but you're still my [p_sibling], I forgive you.'",
+                "She states, accepting your apology as you both go back out to the party."
+            ],
+            lines_two: [
+                "You sigh in regret as you open the door and say with disappointment.",
+                "'Hey, I'm sorry for wasting your time, but I think you should leave'",
+                "You shut the door and look towards your angered [p_partner], full of remorse..",
+                "'I'll go talk to them, I can make this right, I promise.' you claim walking to your [sibling]s room.",
+                "You knock on the door, 'Hey can I come in? they left and I wanted to apologize.'",
+                "",
+                "You walk into your [sibling]s room, sitting next to them on the bed",
+                "'Everything you said was true, I've been a horrible [p_sibling] to you and I'm so sorry'",
+                "You cry, begging for forgiveness. 'I know I can be tough to deal with and I wanna make things right...'",
+                "'Lets go back out, I got you a gift, I think you may like it.' You say, offering your hand to go back to the party.",
+                "",
+                "'You can be a bit much, but you're still my [p_sibling], I forgive you.'",
+                "She states, accepting your apology as you both go back out to the party."
+            ]
+        },
+        next: ""
+    },
+    guest_scene_twoB: {
+        img: "",
+        heading: "Scene 2: Argument",
+        context: {
+            start_text: "Your [sibling] screams at you, constantly insulting you for your arrogance.",
+            lines_two: [
+                "You make your argument.",
+                "'Look, I understand how you feel, I'm really sorry for not letting everyone know they were coming, but it was a last minute decision'",
+                "'We've become good friends while you two were together, they're simply here because of that.' you exclaim softly,",
+                "'Besides, it's Christmas, please just deal with it for the night and move on with it, I promise it won't happen again.'",
+                "You bargain as your mom chimes in, 'I agree, just play nice for one night and get it over with.' they beg.",
+                "",
+                "Your [sibling] looks down, crossing their arms and pouting.",
+                "'You swear that's the only reason they are here?' [s_gender] questions as you nod your head.",
+                "'Fine, I guess it is Christmas, just no more funny business okay? I'm sick of your games.'",
+                "They murmur, shuffling to their new [s_partner] in disapproval."
+            ],
+            lines_two: [
+                "You make your argument.",
+                "'Look, I understand how you feel, I'm really sorry for not letting everyone know they were coming, but it was a last minute decision'",
+                "'We've become good friends while you two were together, they're simply here because of that.' you exclaim softly,",
+                "'Besides, it's Christmas, please just deal with it for the night and move on with it, I promise it won't happen again.'",
+                "You bargain, as your [p_partner] approaches, 'We swear there's no funny business, they're friends these days.' they defend.",
+                "",
+                "Your [sibling] looks down, crossing their arms and pouting.",
+                "'You swear that's the only reason they are here?' [s_gender] questions as your partner nod their head.",
+                "'Fine, I guess it is Christmas, just no more funny business okay? I'm sick of his games.'",
+                "They murmur, shuffling to their new [s_partner] in disapproval."
+            ]
+        },
+        next: "guest_decision_twoB"
+    },
+    guest_decision_twoB: {
+        img: "", 
+        context: "Your sibling apologizes and accepts the terms.",
+        choice_one: "Let Guest In",
+        choice_two: "Tell Guest to go Home",
+        next: [
+            "guest_scene_fourA",
+            "guest_scene_fourB"
+        ]
+    },
 
-    }
+    drink_scene_one: {
+        img: "",
+        heading: "Scene 2: Drunken Father",
+        context: {
+            start_text: "The air is filled with Christmas spirit, friends and family drinking and chattering over the sound of the football game on TV.",
+            lines_one: [
+                "You talk with your [sibling] and their new [sp_partner], getting to know them as it's the first time you met.",
+                "Everything is going smoothly as you all bond, the whole room filled with glee as conversations roll.",
+                "The laughing and drinking gets interrupted with screaming from your father and uncle.",
+                "'LETS GOOOO!',they cheer with a hi-five as their team scores the game-winning touchdown.",
+                "'I'll drink to that.' your dad exclaims as he pours another shot for the two of them",
+                "",
+                "They down the shots, their sixth of the night as their drunken mood becomes prominent.",
+                "'Merry Christmas to this incredible family' your dad cries drunkenly, stumbling for another shot.",
+                "Your mom shakes her head in an embarrassed disapproval, 'Honey, I think you've had enough.'",
+                "She pleads as your dad spills liquor on the counter, downing yet another shot."
+            ],
+            lines_two: [
+                "You and your [p_partner] talk with your [sibling] and their new [sp_partner], getting to know them as it's the first time you met.",
+                "Everything is going smoothly as you all bond, the whole room filled with glee as conversations roll.",
+                "The laughing and drinking gets interrupted with screaming from your father and uncle.",
+                "'LETS GOOOO!',they cheer with a hi-five as their team scores the game-winning touchdown.",
+                "'I'll drink to that.' your dad exclaims as he pours another shot for the two of them",
+                "",
+                "They down the shots, their sixth of the night as their drunken mood becomes prominent.",
+                "'Merry Christmas to this incredible family' your dad cries drunkenly, stumbling for another shot.",
+                "Your mom shakes her head in an embarrassed disapproval, 'Honey, I think you've had enough.'",
+                "She pleads as your dad spills liquor on the counter, downing yet another shot."
+            ]
+        },
+        next: "drink_decision_one"
+    },
+    drink_decision_one: {
+        img: "", 
+        context: "Your dad drunkenly downs shot after shot, killing the parties vibe.",
+        choice_one: "Criticize your Father",
+        choice_two: "Join in on the Fun",
+        next: [
+            "drink_scene_twoA",
+            "drink_scene_twoB"
+        ]
+    },
+    drink_scene_twoA: {
+        img: "",
+        heading: "Scene 2: Criticism",
+        context: {
+            start_text: "You roll your eyes in annoyance as your dad downs another shot.",
+            lines_one: [
+                "'Great, he's hammered yet again, why am I not surprised?'",
+                "You mumble to your [sibling] with disgust.",
+                "'You got a problem with me huh? Lighten up a little, it's Christmas!'",
+                "He slurs as he clinks his shot glass with your uncles, downing another shot.",
+                "'Yea, let the men in this house have some fun.' your uncle exclaims drunkenly.",
+                "",
+                "'Hey mom, how did put up with this drunken slob for the last 30 or so years?'",
+                "You question emotionally, 'He passed out drunk almost every other night, it's disgraceful.'",
+                "Your dad wraps his arm around his arm around her, 'This is why you're such a disappointment.'",
+                "'With that attitude, you'll never experience a connection like ours', he says, almost falling to the floor."
+            ],
+            lines_two: [
+                "'Great, he's hammered yet again, why am I not surprised?'",
+                "You mumble to your [p_partner] with disgust.",
+                "'You got a problem with me huh? Lighten up a little, it's Christmas!'",
+                "He slurs as he clinks his shot glass with your uncles, downing another shot.",
+                "'Yea, let the men in this house have some fun.' your uncle exclaims drunkenly.",
+                "",
+                "'Hey mom, how did put up with this drunken slob for the last 30 or so years?'",
+                "You question emotionally, 'He passed out drunk almost every other night, it's disgraceful.'",
+                "Your dad wraps his arm around his arm around her, 'This is why your relationships are always so toxic.'",
+                "'Have some fun once and a while and maybe this [p_partner] won't leave you too', he says, almost falling to the floor."
+            ]
+        },
+        next: "drink_decision_twoA"
+    },
+    drink_decision_twoA: {
+        img: "", 
+        context: "Your dad stumbles around, throwing insults at you left and right.",
+        choice_one: "Put Up with your Father",
+        choice_two: "Leave the Party Embarrassed",
+        next: [
+            "drink_scene_threeA",
+            "drink_scene_threeB"
+        ]
+    },
+    drink_scene_threeB: {
+        img: "",
+        heading: "Scene 3: Ending",
+        context: {
+            start_text: "You stand up in defiance, throwing your hands up in anger.",
+            lines_one: [
+                "'Wow! What an absolute joke of a father you are.', you yell in rage as you pack your stuff in rage.",
+                "'You have one too many drinks and you belittle your [p_child], disgusting', you argue out of embarrassment.",
+                "You head for the door and cry out, 'It's a genuine miracle that your children grew up to be normal human beings.'",
+                "'Normal is the last word I'd use to describe you, haha' he laughs as your mom take his arm off her shoulder.",
+                "He then falls flat on his face without the support, your mom rushing to you as you walk out the door.",
+                "",
+                "'Please don't leave, it's Christmas, I wanted to spend time as a family' she cries and pleads.",
+                "'Look at him, can't even stand up on his own two feet.', you explain, gesturing to his limp body on the floor.",
+                "You give your mom a hug before explaining. 'I'm sorry mom, but I can't stay if he's just gonna make a fool out of this family.'",
+                "",
+                "Tears form in your mothers eyes as she watches you leave, once again embarrassed by your family."
+            ],
+            lines_two: [
+                "'Wow! What an absolute joke of a father you are. Let's go, we're leaving', you yell in rage motioning to your [p_partner].",
+                "'You have one too many drinks and you belittle your [p_child], disgusting', you argue out of embarrassment.",
+                "You head for the door and cry out, 'It's a genuine miracle that your children grew up to be normal human beings.'",
+                "'Normal is the last word I'd use to describe you, haha' he laughs as your mom take his arm off her shoulder.",
+                "He then falls flat on his face without the support, your mom rushing to you as you walk out the door.",
+                "",
+                "'Please don't leave, it's Christmas, this is not the impression I wanted to make on your new [p_partner]' she cries and pleads.",
+                "'Look at him, can't even stand up on his own two feet, it's embarrassing.', you explain, gesturing to his limp body on the floor.",
+                "You give your mom a hug before explaining. 'I'm sorry mom, but it seems like it is.', you look at your partners embarrassed look.",
+                "",
+                "Tears form in your mothers eyes as she watches you leave, once again embarrassed by your family."
+            ]
+        },
+        next: "drink_decision_twoA"
+    },
+    drink_scene_twoB: {
+        img: "",
+        heading: "Scene 2: Joining the Fun",
+        context: {
+            start_text: "You roll your eyes in annoyance as you dad downs another shot.",
+            lines_one: [
+                "'Let me get in on that!' you plead, approaching the counter for some liquor.",
+                "'That's my [p_child]! Come on up here.' your dad cries as he pours you a shot.",
+                "Your uncle raises his glass, 'Cheers ya'll, Merry Christmas!'",
+                "He exclaims as your glasses clink, downing the alcohol.",
+                "'Whooo!' you scream as the liquor flows down your throat.",
+                "",
+                "'Don't encourage him.' your mom cries, embarrassed by the scene.",
+                "Your dad stumbles over to her, wrapping his arm around his arm around her.",
+                "'Don't worry honey, I'm done for the night.', he swears, holding onto her.",
+                "'How about we play some games huh?', your uncle asks slurring his words."
+            ],
+            lines_two: [
+                "'Let me get in on that!' you plead, approaching the counter for some liquor.",
+                "'That's my p_child]! Come on up here.' your dad cries as he pours you a shot.",
+                "Your uncle raises his glass, 'Cheers ya'll, Merry Christmas!'",
+                "He exclaims as your glasses clink, downing the alcohol.",
+                "'Whooo!' you scream as the liquor flows down your throat.",
+                "",
+                "'Oh please no, don't be like that.' your [sibling] cries, embarrassed for themselves.",
+                "'They're just having some fun, [p_gender2] can handle their liquor', your partner encourages.",
+                "'It's a party, let's have some fun!', your dad cheers, wrapping his arm around your mom",
+                "'How about we play some games huh?', your uncle asks slurring his words."
+            ]
+        },
+        next: "drink_decision_twoB"
+    },
 }

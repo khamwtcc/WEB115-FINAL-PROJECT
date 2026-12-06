@@ -1,7 +1,7 @@
 // Declare constant variables for player data.
 let player_name = "";
 let relationship_status = "";
-let guest = null;
+let choice = null;
 
 // Declare variables for html section/page content.
 let start_screen = document.getElementById("start-screen");
@@ -11,13 +11,14 @@ let img_container = document.getElementById("image-container");
 
 // Declare variables for player input confirmations.
 const player_name_input = document.getElementById("player-name");
+const gender_input = document.getElementById("gender");
 const status_input = document.getElementById("status");
 const choice1 = document.getElementById("choice1");
 const choice2 = document.getElementById("choice2");
 
 // Declare scene and screen tracker variables.
 let current_screen = start_screen;
-let current_decision = null;
+let prev_decision = null;
 let next_scene = null;
 
 // Declare a progress bar variable that updates when story advances.
@@ -29,26 +30,15 @@ const start_next = document.getElementById("next-button");
 start_next.addEventListener("click", (event) => {
     // Prevent default submission of form.
     event.preventDefault();
-
-    // Check if the current screen is a selection screen.
-    if (current_screen === selection_screen) {
-        // If so, call the apply_decision function so the choice affects the stories flow.
+    
+    // Determine the current screen.
+    if (current_screen === start_screen) {
+        // If current_screen is the start screen, next_scene is scene 1.
+        next_scene = "scene_one";
+    } else if (current_screen === selection_screen) {
+        // Check if the current screen is a selection screen, apply_decision function so the choice affects the stories flow.
         apply_decision();
         current_decision = null;
-    }
-
-    // If the current screen is the starting screen, determine the next scene by relationship status.
-    if (current_screen === start_screen) {
-        // If the relationship status is Single (S)
-        if (relationship_status === "S") {
-            // The next scene is the "guest_decision" scene to decide if a guest will be brought.
-            next_scene = "guest_decision";
-        } else {
-            // Otherwise, no guest will be brought.
-            guest = "No"
-            // The next scene is "scene_one".
-            next_scene = "scene_one";
-        }
     }
 
     // Determine the type of scene being called next by searching regular expression to find the word "decision".
@@ -63,17 +53,14 @@ start_next.addEventListener("click", (event) => {
 
 // Function to apply a choice that affects the story flow.
 function apply_decision() {
-    // Determine if the current_decision scene is the guest_decision scene.
-    if (current_decision === "guest_decision") {
-        // If so, determine which choice was selected to update guest variable.
-        if (choice1.checked) {
-            // If choice 1 was selected, a guest is being brought.
-            guest = "Yes";
-        }
-        if (choice2.checked) {
-            // If choice 2 was selected, a guest is not being brought.
-            guest = "No";
-        }
+    // Determine which choice was selected to update guest variable.
+    if (choice1.checked) {
+        // If choice 1 was selected, set choice to 0.
+        next_scene = scenes[prev_decision].next[0];
+    }
+    if (choice2.checked) {
+        // If choice 2 was selected, set choice to 1.
+        next_scene = scenes[prev_decision].next[1];
     }
 }
 
@@ -91,10 +78,13 @@ function load_decision(scene) {
     }
     // Disable the next button.
     start_next.disabled = true;
-    // Set the current_screen to selection_screen
-    current_screen = selection_screen;
     // Show the selection screen.
     selection_screen.hidden = false;
+
+    // Update the current_decision variable.
+    prev_decision = scene;
+    // Set the current_screen to selection_screen
+    current_screen = selection_screen;
 
     // Create a story variable to hold the dictionary information of the scene to be loaded.
     const story = scenes[scene];
@@ -105,12 +95,7 @@ function load_decision(scene) {
     document.getElementById("story-summary").innerHTML = story.context;
     // Load the choice labels of the scene from the scenes choice attributes in the dictionary.
     document.getElementById("choice1-label").innerHTML = story.choice_one;
-    document.getElementById("choice2-label").innerHTML = story.choice_two;
-
-    // Get the next scene to be loaded from the scenes next attribute in the dictionary.
-    next_scene = story.next;
-    // Update the current_decision variable.
-    current_decision = scene;
+    document.getElementById("choice2-label").innerHTML = story.choice_two
 }
 
 // Function to load story context scenes.
@@ -125,10 +110,11 @@ function load_scene(scene) {
         // Otherwise, hide the selection screen.
         selection_screen.hidden = true;
     }
-    // Set the current_screen to story_screen
-    current_screen = story_screen;
     // Show the story_screen.
     story_screen.hidden = false;
+
+    // Set the current_screen to story_screen
+    current_screen = story_screen;
 
     // Create a story variable to hold the dictionary information of the scene to be loaded.
     const story = scenes[scene];
@@ -140,32 +126,23 @@ function load_scene(scene) {
     
     // Update the innerHTML of the scene-content paragraph with the starting text in the context attribute.
     document.getElementById("scene-content").innerHTML = story.context.start_text + "<br><br>";
-    // Display appropriate text based on relationship status or whether a guest is being brought.
-    if (relationship_status === "MC") {
+    
+    if (relationship_status === "S") {
         // If the relationship status is married with children, use a for loop to loop through the with_children array in the context attribute.
-        for (let i = 0; i < story.context.with_children.length; i++) {
+        for (let i = 0; i < story.context.lines_one.length; i++) {
             // Update the innerHTML of the scene-content paragraph with the with_children text in context attribute.
-            document.getElementById("scene-content").innerHTML += story.context.with_children[i] + "<br>";
+            document.getElementById("scene-content").innerHTML += story.context.lines_one[i] + "<br>";
         }
-        // Update next screen to the no_guest attribute of the next dictionary attribute of the scene dictionary.
-        next_scene = story.next.no_guest;
-    } else if (relationship_status === "M" || guest === "No") {
-        // If the relationship status is married or no guest is being brought, use a for loop to loop through the no_guest array in the context attribute.
-        for (let i = 0; i < story.context.no_guest.length; i++) {
-            // Update the innerHTML of the scene-content paragraph with the no_guest text in context attribute.
-            document.getElementById("scene-content").innerHTML += story.context.no_guest[i] + "<br>";
-        }
-        // Update next screen to the no_guest attribute of the next dictionary attribute of the scene dictionary.
-        next_scene = story.next.no_guest;
     } else {
-        // Otherwise, if bringing a guest, use a for loop to loop through the guest array in the context attribute.
-        for (let i = 0; i < story.context.guest.length; i++) {
-            // Update the innerHTML of the scene-content paragraph with the guest text in context attribute.
-            document.getElementById("scene-content").innerHTML += story.context.guest[i] + "<br>";
+        // If the relationship status is married or no guest is being brought, use a for loop to loop through the no_guest array in the context attribute.
+        for (let i = 0; i < story.context.lines_two.length; i++) {
+            // Update the innerHTML of the scene-content paragraph with the no_guest text in context attribute.
+            document.getElementById("scene-content").innerHTML += story.context.lines_two[i] + "<br>";
         }
-        // Update next scene to the guest attribute of the next dictionary attribute of the scene dictionary.
-        next_scene = story.next.guest;
-     }
+    }
+
+    // Update next screen to the no_guest attribute of the next dictionary attribute of the scene dictionary.
+    next_scene = story.next;
 }
 
 // Declare a profile_form variable for the game-form, to check validity.
@@ -179,7 +156,7 @@ profile_form.addEventListener("input", function(){
     // If the current_screen is the start screen.
     if (current_screen === start_screen) {
         // Determine whether the player_name and relationship_status variables have been filled.
-        if (player_name_input.checkValidity() && status_input.checkValidity()) {
+        if (player_name_input.checkValidity() && status_input.checkValidity() && gender_input.checkValidity()) {
             // If so, enable the next button.
             start_next.disabled = false
         } else {

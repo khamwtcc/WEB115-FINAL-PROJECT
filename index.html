@@ -132,19 +132,30 @@
                        aria-live="polite"></p>
 
                 </div>
-                <div id="player-status-container">
+                
+                <div id="player-info-container">
 
-                    <label for="status">
-                        Enter relationship status for the story:
+                    <label for="gender">
+                        Select Gender and Relationship Status
                     </label>
-                    
-                    <select id="status" name="status" required>
-                        <option value="" disabled selected>-- Select an option --</option>
-                        <option value="S">Single</option>
-                        <option value="M">Married</option>
-                        <option value="MC">Married With Children</option>
-                    </select>
-                </div>
+
+                    <div id="player-status-container">
+
+                        <select id="gender" name="gender" required>
+                            <option value="" disabled selected>-- Select Gender --</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+
+                        <select id="status" name="status" required>
+                            <option value="" disabled selected>-- Select Relationship Status --</option>
+                            <option value="S">Single</option>
+                            <option value="T">Taken</option>
+                        </select>
+
+                    </div>
+                </div> 
+                
             </section>
 
 
