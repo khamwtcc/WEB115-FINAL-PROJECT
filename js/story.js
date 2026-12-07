@@ -1,21 +1,23 @@
+// JSON Formatting for holding text to be replaced.
+const gender_dict = {
+    "[p_child]": {"M":"son", "F":"daughter"},
+    "[p_partner]": {"M":"girlfriend", "F":"boyfriend"},
+    "[p_gender]": {"M":"he", "F":"she"},
+    "[p_gender2]": {"M":"him", "F":"her"},
+    "[p_sibling]": {"M":"brother", "F":"sister"},
+    "[pp_gender]": {"M":"she", "F":"he"},
+    "[sibling]": {"M":"sister", "F":"brother"},
+    "[s_partner]": {"M":"boyfriend", "F":"girlfriend"},
+    "[s_gender]": {"M":"she", "F":"he"},
+    "[s_gender2]": {"M":"her", "F":"him"},
+    "[sp_gender]":{"M":"he", "F":"G"}
+}
+
 // JSON Formatting for holding story chapter information.
-
-// Placeholder Definitions
-// [p_child] = "Son" or "Daughter" (depending on players gender)
-// [p_partner] = "Boyfriend" or "Girlfriend" (depending on players gender)
-// [p_gender] = "Her" or "Him" (Players gender)
-// [p_gender] = "He" or "She" (Players gender)
-// [p_sibling] = "Brother" or "Sister" (depending on players gender)
-// [pp_gender] = "He" or "She" (Opposite of players gender)
-// [sibling] = "Brother" or "Sister" (opposite of players gender)
-// [s_partner] = "Boyfriend" or "Girlfriend" (depending on players gender)
-// [s_gender] = "She" or "He" (opposite on players gender)
-// [sp_gender] = "Boyfriend" or "Girlfriend" (depending on players gender)
-
 const scenes = {
     scene_one: {
         img: "assets/images/house.png",
-        heading: "Scene 1: Arrival",
+        heading: "Arrival",
         context: {
             start_text: "You pull into your parents' driveway, snow falling on the ground as you open the car door, breathing in the fresh, cold air. The Christmas lights are up, and it's the most festive time of the year.",
             lines_one: [
@@ -35,8 +37,8 @@ const scenes = {
     starting_decision: {
         img: "assets/images/question_mark.png",
         context: "Would you like to invite a 'special guest'?",
-        choice_one: "Bring the 'special guest'.",
-        choice_two: "Go Alone",
+        choice_one: "Bring the 'Special Guest'.",
+        choice_two: "Don't Invite the 'Special Guest",
         next: [
             "guest_scene_one",
             "drink_scene_one"
@@ -44,9 +46,9 @@ const scenes = {
     },
     guest_scene_one: {
         img: "",
-        heading: "Scene 2: The 'Special Guest",
+        heading: "The 'Special Guest",
         context: {
-            start_text: "As things settle down, the sounds of friends and family chattering comes to a halt as there's an unexpected knock on the door.",
+            start_text: "As things settle down, the sounds of friends and family chattering comes to a halt as there's an unexpected ring of the doorbell.",
             lines_one: [
                 "'Oh that's right!' You exclaim.",
                 "'I forgot to tell everyone but I invited my friend to the party, if that's all right?'",
@@ -54,7 +56,7 @@ const scenes = {
                 "'The more the merrier' Your mother says as she opens the door, before slamming it shut in shock.",
                 "She turns to you, here eye's seething with rage. 'Of all people, why them?' she asks annoyed.",
                 "",
-                "Your [sibling] peeks out the window, an angry expression on [their] face, as they pull you aside.",
+                "Your [sibling] peeks out the window, an angry expression on [s_gender2] face, as they pull you aside.",
                 "'What is wrong with you? My new [p_partner] is here... why in the world would you invite my ex?' they yell in rage.",
                 "'Just because you're so lonely doesn't mean you have to pull a stunt like this just to get attention.'",
                 "'They screeches, furiously insulting you. 'This is why you're single, you're such a loser.'"
@@ -66,7 +68,7 @@ const scenes = {
                 "'The more the merrier' Your mother says as she opens the door, before slamming it shut in shock.",
                 "She turns to you, here eye's seething with rage. 'Of all people, why them?' she asks annoyed.",
                 "",
-                "Your [sibling] peeks out the window, an angry expression on their face, as they pull you aside.",
+                "Your [sibling] peeks out the window, an angry expression on [s_gender2] face, as they pull you aside.",
                 "'What is wrong with you? My new [s_partner] is here... why in the world would you invite my ex?' they yell in rage.",
                 "'Just because your new [p_partner] is here, doesn't mean you have to pull a stunt for some sick pleasure.'",
                 "[s_gender] screeches, furiously insulting you. 'This is why you're unable to hold a relationship, you're just an idiot.'"
@@ -86,7 +88,7 @@ const scenes = {
     },
     guest_scene_twoA: {
         img: "",
-        heading: "Scene 2: Argument",
+        heading: "Argument",
         context: {
             start_text: "Your [sibling] screams at you, constantly insulting you for your arrogance.",
             lines_one: [
@@ -118,9 +120,9 @@ const scenes = {
     },
     guest_decision_twoA: {
         img: "", 
-        context: "Your [sibling] pushes you away, screaming and running to be alone.",
+        context: "Your [sibling] pushes you away, running to be alone. What do you do?",
         choice_one: "Let Guest In",
-        choice_two: "Apologize",
+        choice_two: "Apologize to [sibling]",
         next: [
             "guest_scene_threeA",
             "guest_scene_threeB"
@@ -128,7 +130,7 @@ const scenes = {
     },
     guest_scene_threeA: {
         img: "",
-        heading: "Scene 3: Ending",
+        heading: "Ending",
         context: {
             start_text: "Your [sibling] storms off, screaming as they run away to be alone.",
             lines_one: [
@@ -162,7 +164,7 @@ const scenes = {
     },
     guest_scene_threeB: {
         img: "",
-        heading: "Scene 3: Apologies",
+        heading: "Apologies",
         context: {
             start_text: "Your [sibling] storms off, screaming as they run away to be alone.",
             lines_one: [
@@ -196,14 +198,14 @@ const scenes = {
                 "She states, accepting your apology as you both go back out to the party."
             ]
         },
-        next: ""
+        next: "sibling_gift_decision"
     },
     guest_scene_twoB: {
         img: "",
-        heading: "Scene 2: Argument",
+        heading: "Apologies",
         context: {
             start_text: "Your [sibling] screams at you, constantly insulting you for your arrogance.",
-            lines_two: [
+            lines_one: [
                 "You make your argument.",
                 "'Look, I understand how you feel, I'm really sorry for not letting everyone know they were coming, but it was a last minute decision'",
                 "'We've become good friends while you two were together, they're simply here because of that.' you exclaim softly,",
@@ -232,18 +234,53 @@ const scenes = {
     },
     guest_decision_twoB: {
         img: "", 
-        context: "Your sibling apologizes and accepts the terms.",
-        choice_one: "Let Guest In",
-        choice_two: "Tell Guest to go Home",
+        context: "The guest join the party causing tension between them and your [sibling]s [s_partner]. What do you do?",
+        choice_one: "Strike Up Conversation",
+        choice_two: "Instigate an Argument",
         next: [
             "guest_scene_fourA",
             "guest_scene_fourB"
         ]
     },
+    guest_scene_fourA: {
+        img: "",
+        heading: "Bonding",
+        context: {
+            start_text: "As the party continues, an awkward silence causes tension between your guest and your [sibling]s [s_partner].",
+            lines_one: [
+                "'I knew this was a stupid decision, why did you have to invite [p_gender]?' your sister hisses.",
+                "You take a sip of your drink and sigh, 'It hasn't even been 5 minutes, calm down' you argue.",
+                "'So you watch any sports?' you ask the [s_partner] desperately trying to strike a conversation.",
+                "'Yeah, I'm a fan of Hockey' they say, 'I'm from New York so I'm an Islanders fan, but I go the Canes game often.'",
+                "'Ahh, another Yankee settling in the Carolina it seems.' the guest says 'At least you don't seem all bad.' they tease.",
+                "",
+                "'Not as bad as the Islanders, haha' [s_gender2] [s_partner] jokes, nudging the guests shoulder.",
+                "The guest breaks out laughing, his hand on the [s_partner]s shoulder as they bond over their favorite sport.",
+                "You look over at your [sibling] with a smile across your face, 'See what did I tell you? everything worked out.'",
+                "Your [sibling] rolls their eyes, 'Yeah yeah, whatever. Sorry for doubting you I guess.', [s_gender] says sarcastically.",
+                "",
+                "As time passes, your mom raises her voice 'Alright settle down everyone, time for gifts!' she says with excitement."
+            ],
+            lines_two: [
+
+            ]
+        },
+        next: "sibling_gift_decision"
+    },
+    sibling_gift_decision: {
+        img: "", 
+        context: "It's time to exchange presents! What do you gift your [sibling]?",
+        choice_one: "Give Bad Gift to [sibling]",
+        choice_two: "Give Good Gift to [sibling]",
+        next: [
+            "sibling_gift_sceneA",
+            "sibling_gift_sceneB"
+        ]
+    },
 
     drink_scene_one: {
         img: "",
-        heading: "Scene 2: Drunken Father",
+        heading: "Drunken Father",
         context: {
             start_text: "The air is filled with Christmas spirit, friends and family drinking and chattering over the sound of the football game on TV.",
             lines_one: [
@@ -275,7 +312,7 @@ const scenes = {
     },
     drink_decision_one: {
         img: "", 
-        context: "Your dad drunkenly downs shot after shot, killing the parties vibe.",
+        context: "Your dad drunkenly downs shot after shot, killing the parties vibe. What do you do?",
         choice_one: "Criticize your Father",
         choice_two: "Join in on the Fun",
         next: [
@@ -285,7 +322,7 @@ const scenes = {
     },
     drink_scene_twoA: {
         img: "",
-        heading: "Scene 2: Criticism",
+        heading: "Criticism",
         context: {
             start_text: "You roll your eyes in annoyance as your dad downs another shot.",
             lines_one: [
@@ -317,17 +354,17 @@ const scenes = {
     },
     drink_decision_twoA: {
         img: "", 
-        context: "Your dad stumbles around, throwing insults at you left and right.",
-        choice_one: "Put Up with your Father",
-        choice_two: "Leave the Party Embarrassed",
+        context: "Your dad stumbles around, throwing insults at you left and right. What do you do?",
+        choice_one: "Leave the Party Embarrassed",
+        choice_two: "Put Up with Drunken Father",
         next: [
             "drink_scene_threeA",
             "drink_scene_threeB"
         ]
     },
-    drink_scene_threeB: {
+    drink_scene_threeA: {
         img: "",
-        heading: "Scene 3: Ending",
+        heading: "Ending",
         context: {
             start_text: "You stand up in defiance, throwing your hands up in anger.",
             lines_one: [
@@ -357,13 +394,45 @@ const scenes = {
                 "Tears form in your mothers eyes as she watches you leave, once again embarrassed by your family."
             ]
         },
-        next: "drink_decision_twoA"
+        next: ""
+    },
+        drink_scene_threeB: {
+        img: "",
+        heading: "Endurance",
+        context: {
+            start_text: "You sigh in disappointment, taking the insults from your father.",
+            lines_one: [
+                "'Nothing I haven't heard before, couldn't think of any new material eh?' you question in a joking tone.",
+                "'Not gonna let you ruin my holiday spirit dad, not this time.' you claim with confidence.",
+                "Your [sibling] chuckles, 'You're right, we've heard those exact words a million times before.'",
+                "[s_gender] says defending you, 'It's Christmas, we should let bygones be bygones.'",
+                "Your mother smiles, 'I couldn't be more proud of you my children.', she cries.",
+                "",
+                "Your mom takes your fathers arm off her shoulders, moving in to hug her kids.",
+                "The room then erupts in laughter as your dad falls face first on the floor without his support.",
+                "Your uncle giggles as he stumbles over to help your father up 'Haha, Merry Christmas my brother.'",
+                "He says, patting his back. 'Yeah yeah, is it time for presents yet?' your dad mumbles as he gets helped up."
+            ],
+            lines_two: [
+               "'Nothing I haven't heard before, couldn't think of any new material eh?' you question in a joking tone.",
+                "'Not gonna let you ruin my holiday spirit dad, not this time.' you claim with confidence.",
+                "Your [p_partner] looks in confusion, 'Seriously? Nothing you haven't been before?' [pp_gender] question.",
+                "'Yep, we've heard those exact words a million times before, but we must let bygones be bygones' your [sibling] defends.",
+                "Your mother smiles, 'I couldn't be more proud of you my children.', she cries.",
+                "",
+                "Your mom takes your fathers arm off her shoulders, moving in to hug her kids.",
+                "The room then erupts in laughter as your dad falls face first on the floor without his support.",
+                "Your uncle giggles as he stumbles over to help your father up 'Haha, Merry Christmas my brother.'",
+                "He says, patting his back. 'Yeah yeah, is it time for presents yet?' your dad mumbles as he gets helped up."
+            ]
+        },
+        next: "father_gift_decision"
     },
     drink_scene_twoB: {
         img: "",
-        heading: "Scene 2: Joining the Fun",
+        heading: "Joining the Fun",
         context: {
-            start_text: "You roll your eyes in annoyance as you dad downs another shot.",
+            start_text: "You stand up with excitement pointing towards the alcohol.",
             lines_one: [
                 "'Let me get in on that!' you plead, approaching the counter for some liquor.",
                 "'That's my [p_child]! Come on up here.' your dad cries as he pours you a shot.",
@@ -386,9 +455,19 @@ const scenes = {
                 "'Oh please no, don't be like that.' your [sibling] cries, embarrassed for themselves.",
                 "'They're just having some fun, [p_gender2] can handle their liquor', your partner encourages.",
                 "'It's a party, let's have some fun!', your dad cheers, wrapping his arm around your mom",
-                "'How about we play some games huh?', your uncle asks slurring his words."
+                "'Haha, alright calm down, lets exchange gifts shall we?', your mom chuckles as she approaches the tree."
             ]
         },
-        next: "drink_decision_twoB"
+        next: "father_gift_decision"
     },
+    father_gift_decision: {
+        img: "", 
+        context: "It's time to exchange presents! What do you gift your father?",
+        choice_one: "Give Bad Gift to Father",
+        choice_two: "Give Good Gift to Father",
+        next: [
+            "father_gift_sceneA",
+            "father_gift_sceneB"
+        ]
+    }
 }

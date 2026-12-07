@@ -1,6 +1,7 @@
 // Declare constant variables for player data.
 let player_name = "";
 let relationship_status = "";
+let player_gender = "";
 let choice = null;
 
 // Declare variables for html section/page content.
@@ -21,11 +22,16 @@ let current_screen = start_screen;
 let prev_decision = null;
 let next_scene = null;
 
+// Declare variable for the next button.
+const start_next = document.getElementById("next-button");
+
 // Declare a progress bar variable that updates when story advances.
 const progress = document.getElementById("progress-timeline");
 
-// Declare variable for the next button.
-const start_next = document.getElementById("next-button");
+loadCookie();
+validateForm();
+
+
 // Add an event listener to the next button that adds functionality.
 start_next.addEventListener("click", (event) => {
     // Prevent default submission of form.
@@ -35,6 +41,11 @@ start_next.addEventListener("click", (event) => {
     if (current_screen === start_screen) {
         // If current_screen is the start screen, next_scene is scene 1.
         next_scene = "scene_one";
+        
+        // Call the function to create and set cookies.
+        set_cookies("name", player_name);
+        set_cookies("status", relationship_status);
+        set_cookies("gender", player_gender);
     } else if (current_screen === selection_screen) {
         // Check if the current screen is a selection screen, apply_decision function so the choice affects the stories flow.
         apply_decision();
@@ -91,11 +102,20 @@ function load_decision(scene) {
 
     // Load the image of the scene from the scenes image attribute in the dictionary.
     document.getElementById("story-image").src = story.img;
+
+    // Call replace_text to replace gender specific words with the correct title.
+    // Replace any gender specific text in the decisions context attribute.
+    let context = replace_text(story.context);
+    // Replace any gender specific text in the decisions choice_one attribute.
+    let option_one = replace_text(story.choice_one);
+    // Replace any gender specific text in the decisions choice_two attribute.
+    let option_two = replace_text(story.choice_two);
+
     // Load the summary of the of the scene from the scenes context attribute in the dictionary.
-    document.getElementById("story-summary").innerHTML = story.context;
+    document.getElementById("story-summary").innerHTML = context;
     // Load the choice labels of the scene from the scenes choice attributes in the dictionary.
-    document.getElementById("choice1-label").innerHTML = story.choice_one;
-    document.getElementById("choice2-label").innerHTML = story.choice_two
+    document.getElementById("choice1-label").innerHTML = option_one;
+    document.getElementById("choice2-label").innerHTML = option_two;
 }
 
 // Function to load story context scenes.
@@ -119,41 +139,109 @@ function load_scene(scene) {
     // Create a story variable to hold the dictionary information of the scene to be loaded.
     const story = scenes[scene];
 
+    // Progress bar.
+    scene_list = document.createElement("li");
+    list_obj = document.createTextNode(story.heading);
+    scene_list.appendChild(list_obj);
+    progress.appendChild(scene_list);
+
+
     // Load the image of the scene from the scenes image attribute in the dictionary.
     document.getElementById("story-image").src = story.img;
     // Load the heading of the scene from the scenes heading attribute in the dictionary.
     document.getElementById("scene-heading").innerHTML = story.heading;
     
     // Update the innerHTML of the scene-content paragraph with the starting text in the context attribute.
-    document.getElementById("scene-content").innerHTML = story.context.start_text + "<br><br>";
+    // document.getElementById("scene-content").innerHTML = story.context.start_text + "<br><br>";
     
+    story_text = replace_text(story.context.start_text) + "<br><br>";
+
     if (relationship_status === "S") {
         // If the relationship status is married with children, use a for loop to loop through the with_children array in the context attribute.
         for (let i = 0; i < story.context.lines_one.length; i++) {
             // Update the innerHTML of the scene-content paragraph with the with_children text in context attribute.
-            document.getElementById("scene-content").innerHTML += story.context.lines_one[i] + "<br>";
+            // document.getElementById("scene-content").innerHTML += story.context.lines_one[i] + "<br>";
+
+            story_text += replace_text(story.context.lines_one[i]) + "<br>";
         }
     } else {
         // If the relationship status is married or no guest is being brought, use a for loop to loop through the no_guest array in the context attribute.
         for (let i = 0; i < story.context.lines_two.length; i++) {
             // Update the innerHTML of the scene-content paragraph with the no_guest text in context attribute.
-            document.getElementById("scene-content").innerHTML += story.context.lines_two[i] + "<br>";
+            // document.getElementById("scene-content").innerHTML += story.context.lines_two[i] + "<br>";
+
+            story_text += replace_text(story.context.lines_two[i]) + "<br>";
         }
     }
+    document.getElementById("scene-content").innerHTML = story_text;
 
     // Update next screen to the no_guest attribute of the next dictionary attribute of the scene dictionary.
     next_scene = story.next;
 }
 
+// Replace placeholder text for gender specified text in a single line of text.
+function replace_text(text) {
+    // Loop through each name-value pair in the gender_dict object.
+    for (const [key, value] of Object.entries(gender_dict)) {
+        // Create and initialize a variable holding the capitalized version of the replaced word.
+        let capitalized = value[player_gender][0].toUpperCase() + value[player_gender].slice(1);
+        
+        // If the current screen is the selection screen, replace the placeholder with the capitalized replacement.
+        if (current_screen === selection_screen) {
+            text = text.replaceAll(key, capitalized);
+        }
+        
+        // Replace the placeholder with the capitalized replacement if it's the first word in the line.
+        text = text.replaceAll("'" + key, "'" + capitalized);
+        // Replace the placeholder with its correlated replacement.
+        text = text.replaceAll(key, value[player_gender]);
+    }
+    // Return the edited line with the replaced values.
+    return text;
+}
+
+function set_cookies(key, value) {
+    document.cookie = key + "=" + value + ";";
+}
+
+function loadCookie() {
+    if (!document.cookie) {
+        return;
+    }
+    let myCookie = document.cookie;
+    let data = myCookie.split(";");
+
+    console.log(data);
+
+    player_name = decodeURIComponent(data[0].split("=")[1]);
+    relationship_status = decodeURIComponent(data[1].split("=")[1]);
+    player_gender = decodeURIComponent(data[2].split("=")[1]);
+
+    if (player_name !== null) {
+        player_name_input.value = player_name;
+    }
+    if (player_gender !== null) {
+        gender_input.value = player_gender;
+    }
+    if (relationship_status !== null) {
+        status_input.value = relationship_status;
+    }
+}
+
 // Declare a profile_form variable for the game-form, to check validity.
 const profile_form = document.getElementById("game-form");
 // Function checking the profile attributes validity, making sure they have been filled out.
-profile_form.addEventListener("input", function(){
+profile_form.addEventListener("input", () => {
     // Update variables for name and relationship.
-    player_name = document.getElementById("player-name").value;
-    relationship_status = document.getElementById("status").value;
+    player_name = player_name_input.value;
+    relationship_status = status_input.value;
+    player_gender = gender_input.value;
 
-    // If the current_screen is the start screen.
+    validateForm();
+});
+
+function validateForm() {
+        // If the current_screen is the start screen.
     if (current_screen === start_screen) {
         // Determine whether the player_name and relationship_status variables have been filled.
         if (player_name_input.checkValidity() && status_input.checkValidity() && gender_input.checkValidity()) {
@@ -175,4 +263,4 @@ profile_form.addEventListener("input", function(){
             start_next.disabled = true
         }
     }
-});
+}
