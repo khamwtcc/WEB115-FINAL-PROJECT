@@ -20,7 +20,7 @@ const gender_dict = {
 const scenes = {
     scene_one: {
         previous: "start_screen",
-        img: "assets/images/house.png",
+        img: "assets/images/scene_one.png",
         heading: "Arrival",
         context: {
             start_text: "You pull into your parents' driveway, snow falling on the ground as you open the car door, breathing in the fresh, cold air. The Christmas lights are up, and it's the most festive time of the year.",
@@ -40,7 +40,7 @@ const scenes = {
     },
     starting_decision: {
         previous: "scene_one",
-        img: "assets/images/question_mark.png",
+        img: "assets/images/starting_decision.pn",
         context: "Would you like to invite a 'special guest'?",
         choice_one: "Bring the 'Special Guest'.",
         choice_two: "Don't Invite the 'Special Guest",
@@ -84,7 +84,7 @@ const scenes = {
     },
     guest_decision_one: {
         previous: "guest_scene_one",
-        img: "", 
+        img: "assets/images/guest_decision_one.png", 
         context: "Your [sibling] furiously pulls you aside, asking why their ex is at the party. What do you do?",
         choice_one: "Escalate the Situation",
         choice_two: "De-Escalate the Situation",
@@ -95,7 +95,7 @@ const scenes = {
     },
     guest_scene_twoA: {
         previous: "guest_decision_one",
-        img: "",
+        img: "assets/images/guest_scene_twoA.png",
         heading: "Argument",
         context: {
             start_text: "Your [sibling] screams at you, constantly insulting you for your arrogance.",
@@ -128,7 +128,7 @@ const scenes = {
     },
     guest_decision_twoA: {
         previous: "guest_scene_twoA",
-        img: "", 
+        img: "assets/images/guest_decision_twoA.png", 
         context: "Your [sibling] pushes you away, running to be alone. What do you do?",
         choice_one: "Let Guest In",
         choice_two: "Apologize to [sibling]",
@@ -138,7 +138,7 @@ const scenes = {
         ]
     },
     guest_scene_threeA: {
-        img: "",
+        img: "assets/images/guest_scene_threeA.png",
         heading: "Kicked Out",
         context: {
             start_text: "Your [sibling] storms off, screaming as they run away to be alone.",
@@ -173,7 +173,7 @@ const scenes = {
     },
     guest_scene_threeB: {
         previous: "guest_decision_twoA",
-        img: "",
+        img: "assets/images/guest_scene_threeB.png",
         heading: "Apologies",
         context: {
             start_text: "Your [sibling] storms off, screaming as they run away to be alone.",
@@ -212,7 +212,7 @@ const scenes = {
     },
     guest_scene_twoB: {
         previous: "guest_decision_one",
-        img: "",
+        img: "assets/images/guest_scene_twoB.png",
         heading: "Apologies",
         context: {
             start_text: "Your [sibling] screams at you, constantly insulting you for your arrogance.",
@@ -245,7 +245,7 @@ const scenes = {
     },
     guest_decision_twoB: {
         previous: "guest_scene_twoB",
-        img: "", 
+        img: "assets/images/guest_decision_twoB.png", 
         context: "The guest join the party causing tension between them and your [sibling]s [s_partner]. What do you do?",
         choice_one: "Strike Up Conversation",
         choice_two: "Instigate an Argument",
@@ -256,7 +256,7 @@ const scenes = {
     },
     guest_scene_fourA: {
         previous: "guest_decision_twoB",
-        img: "",
+        img: "assets/images/guest_scene_fourA.png",
         heading: "Bonding",
         context: {
             start_text: "As the party continues, an awkward silence causes tension between your guest and your [sibling]s [s_partner].",
@@ -293,7 +293,7 @@ const scenes = {
     },
     guest_scene_fourB: {
         previous: "guest_decision_twoB",
-        img: "",
+        img: "assets/images/guest_scene_fourB.png",
         heading: "Instigation",
         context: {
             start_text: "As the party continues, an awkward silence causes tension between your guest and your [sibling]s [s_partner].",
@@ -330,7 +330,7 @@ const scenes = {
     },
     sibling_gift_decisionA: {
         previous: "guest_scene_threeB",
-        img: "", 
+        img: "assets/images/sibling_gift_decisionA.png", 
         context: "It's time to exchange presents! What do you gift your [sibling]?",
         choice_one: "Give Bad Gift to [sibling]",
         choice_two: "Give Good Gift to [sibling]",
@@ -341,7 +341,7 @@ const scenes = {
     },
     sibling_gift_decisionB: {
         previous: "guest_scene_fourA",
-        img: "", 
+        img: "assets/images/sibling_gift_decisionB.png", 
         context: "It's time to exchange presents! What do you gift your [sibling]?",
         choice_one: "Give Bad Gift to [sibling]",
         choice_two: "Give Good Gift to [sibling]",
@@ -351,7 +351,7 @@ const scenes = {
         ]
     },
     sibling_gift_sceneA: {
-        img: "",
+        img: "assets/images/sibling_gift_sceneA.png",
         heading: "Bad Gift",
         context: {
             start_text: "You hand the gift to your [sibling] and [s_gender] unwraps it, revealing a self-help book.",
@@ -387,7 +387,7 @@ const scenes = {
         next: "bad_end_screen"
     },
     sibling_gift_sceneB: {
-        img: "",
+        img: "assets/images/sibling_gift_sceneB.png",
         heading: "Good Gift",
         context: {
             start_text: "You hand the gift to your [sibling] and she unwraps it, revealing a new [s_gift].",
@@ -422,10 +422,9 @@ const scenes = {
         },
         next: "good_end_screen"
     },
-
     drink_scene_one: {
         previous: "starting_decision",
-        img: "",
+        img: "assets/images/drink_scene_one.png",
         heading: "Drunken Father",
         context: {
             start_text: "The air is filled with Christmas spirit, friends and family drinking and chattering over the sound of the football game on TV.",
@@ -458,7 +457,7 @@ const scenes = {
     },
     drink_decision_one: {
         previous: "drink_scene_one",
-        img: "", 
+        img: "assets/images/drink_decision_one.png", 
         context: "Your dad drunkenly downs shot after shot, killing the parties vibe. What do you do?",
         choice_one: "Criticize your Father",
         choice_two: "Join in on the Fun",
@@ -469,7 +468,7 @@ const scenes = {
     },
     drink_scene_twoA: {
         previous: "drink_decision_one",
-        img: "",
+        img: "assets/images/drink_scene_twoA.png",
         heading: "Criticism",
         context: {
             start_text: "You roll your eyes in annoyance as your dad downs another shot.",
@@ -502,7 +501,7 @@ const scenes = {
     },
     drink_decision_twoA: {
         previous: "drink_scene_twoA",
-        img: "", 
+        img: "assets/images/drink_decision_twoA.png", 
         context: "Your dad stumbles around, throwing insults at you left and right. What do you do?",
         choice_one: "Leave the Party Embarrassed",
         choice_two: "Put Up with Drunken Father",
@@ -513,7 +512,7 @@ const scenes = {
     },
     drink_scene_threeA: {
         previous: "drink_decision_twoA",
-        img: "",
+        img: "assets/images/drink_scene_threeA.png",
         heading: "Leaving Embarrassed",
         context: {
             start_text: "You stand up in defiance, throwing your hands up in anger.",
@@ -548,7 +547,7 @@ const scenes = {
     },
     drink_scene_threeB: {
         previous: "drink_decision_twoA",
-        img: "",
+        img: "assets/images/drink_scene_threeB.png",
         heading: "Endurance",
         context: {
             start_text: "You sigh in disappointment, taking the insults from your father.",
@@ -581,7 +580,7 @@ const scenes = {
     },
     drink_scene_twoB: {
         previous: "drink_decision_one",
-        img: "",
+        img: "assets/images/drink_scene_twoB.png",
         heading: "Joining the Fun",
         context: {
             start_text: "You stand up with excitement pointing towards the alcohol.",
@@ -614,7 +613,7 @@ const scenes = {
     },
     father_gift_decisionA: {
         previous: "drink_scene_threeB",
-        img: "", 
+        img: "assets/images/father_gift_decisionA.png", 
         context: "It's time to exchange presents! What do you gift your father?",
         choice_one: "Give Bad Gift to Father",
         choice_two: "Give Good Gift to Father",
@@ -625,7 +624,7 @@ const scenes = {
     },
     father_gift_decisionB: {
         previous: "drink_scene_twoB",
-        img: "", 
+        img: "assets/images/father_gift_decisionA.png", 
         context: "It's time to exchange presents! What do you gift your father?",
         choice_one: "Give Bad Gift to Father",
         choice_two: "Give Good Gift to Father",
@@ -635,7 +634,7 @@ const scenes = {
         ]
     },
     father_gift_sceneA: {
-        img: "",
+        img: "assets/images/father_gift_sceneA.png",
         heading: "Bad Gift",
         context: {
             start_text: "You hand the gift to your father and he unwraps it, revealing a membership code for a local gym.",
@@ -670,8 +669,8 @@ const scenes = {
         },
         next: "bad_end_screen"
     },
-    father_gift_sceneA: {
-        img: "",
+    father_gift_sceneB: {
+        img: "assets/images/father_gift_sceneB.png",
         heading: "Good Gift",
         context: {
             start_text: "You hand the gift to your father and he unwraps it, revealing tickets to a game for his favorite football team.",
@@ -707,7 +706,7 @@ const scenes = {
         next: "good_end_screen"
     },
     bad_end_screen: {
-        img: "",
+        img: "assets/images/bad_end_screen.png",
         heading: "The End",
         context: {
             start_text: "You have ruined the evening!",
@@ -726,7 +725,7 @@ const scenes = {
         next: "start_screen"
     },
     good_end_screen: {
-        img: "",
+        img: "assets/images/good_end_screen.png",
         heading: "The End",
         context: {
             start_text: "The evening was a success!",
