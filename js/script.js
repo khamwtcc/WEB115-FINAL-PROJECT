@@ -22,6 +22,12 @@ let current_screen = start_screen;
 let prev_decision = null;
 let next_scene = null;
 
+// Declare array that tracks of the scenes that have been visited.
+let scene_order = [];
+
+// Declare variable for the back button.
+const back_button = document.getElementById("back-button");
+
 // Declare variable for the next button.
 const start_next = document.getElementById("next-button");
 
@@ -51,6 +57,9 @@ start_next.addEventListener("click", (event) => {
         apply_decision();
         current_decision = null;
     }
+
+    // Add the next_scene to the scene_order array.C
+    scene_order.push(next_scene);
 
     // Determine the type of scene being called next by searching regular expression to find the word "decision".
     if (next_scene.search(/decision/i) != -1) {
@@ -89,6 +98,11 @@ function load_decision(scene) {
     }
     // Disable the next button.
     start_next.disabled = true;
+
+    // Clear choices so prior selections dont carry over.
+    choice1.checked = false;
+    choice2.checked = false;
+
     // Show the selection screen.
     selection_screen.hidden = false;
 
@@ -119,19 +133,22 @@ function load_decision(scene) {
 }
 
 // Function to load story context scenes.
-function load_scene(scene) {
+function load_scene(scene, go_back = false) {
     // Determine if the current_screen is the start_screen.
     if (current_screen === start_screen) {
         // If so, hide the start screen and unhide the image container.
         start_screen.hidden = true;
         img_container.hidden = false;
-        document.getElementById("back-button").hidden = false;
+        back_button.hidden = false;
     } else {
         // Otherwise, hide the selection screen.
         selection_screen.hidden = true;
     }
     // Show the story_screen.
     story_screen.hidden = false;
+
+    // Enable the next button.
+    start_next.disabled = false;
 
     // Set the current_screen to story_screen
     current_screen = story_screen;
@@ -140,10 +157,12 @@ function load_scene(scene) {
     const story = scenes[scene];
 
     // Progress bar.
-    scene_list = document.createElement("li");
-    list_obj = document.createTextNode(story.heading);
-    scene_list.appendChild(list_obj);
-    progress.appendChild(scene_list);
+    if (!go_back) {
+        scene_list = document.createElement("li");
+        list_obj = document.createTextNode(story.heading);
+        scene_list.appendChild(list_obj);
+        progress.appendChild(scene_list);
+    }
 
 
     // Load the image of the scene from the scenes image attribute in the dictionary.
@@ -177,6 +196,48 @@ function load_scene(scene) {
 
     // Update next screen to the no_guest attribute of the next dictionary attribute of the scene dictionary.
     next_scene = story.next;
+}
+
+// Back button event listener to go back to the previous scene.
+back_button.addEventListener("click", () => {
+    if (scene_order.length === 0) {
+        return;
+    }
+
+    const previous_scene = scene_order.pop();
+
+    if (previous_scene.search(/decision/i) == -1 && progress.children.length > 1) {
+        progress.removeChild(progress.lastElementChild);
+    }
+
+    if (scene_order.length === 0) {
+        show_start_screen();
+        return;
+    }
+
+    const prev_scene = scene_order[scene_order.length - 1];
+    if (prev_scene.search(/decision/i) != -1) {
+        load_decision(prev_scene);
+    } else {
+        load_scene(prev_scene, true);
+    }
+});
+
+// Function to show the start screen and reset the game state.
+function show_start_screen() {
+    // Hide the story screen and image container.
+    story_screen.hidden = true;
+    selection_screen.hidden = true;
+    img_container.hidden = true;
+    back_button.hidden = true;
+    show_start_screen.hidden = false;
+
+    // Reset scene trackers.
+    current_screen = start_screen;
+    next_scene = null;
+    prev_decision = null;
+
+    validateForm();
 }
 
 // Replace placeholder text for gender specified text in a single line of text.
