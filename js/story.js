@@ -40,7 +40,7 @@ const scenes = {
     },
     starting_decision: {
         previous: "scene_one",
-        img: "assets/images/starting_decision.pn",
+        img: "assets/images/starting_decision.png",
         context: "Would you like to invite a 'special guest'?",
         choice_one: "Bring the 'Special Guest'.",
         choice_two: "Don't Invite the 'Special Guest",
