@@ -9,6 +9,20 @@
     box-sizing: border-box;
 }
 
+/* body {
+    margin: 0;
+    background-color: #f5f2eb;
+    background-image: url("../assets/images/background49.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #203c34;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+} */
+
 body {
     margin: 0;
     background-color: #f5f2eb;
@@ -272,9 +286,9 @@ button {
 }
 
 .secondary-button {
-    background-color: transparent;
+    background-color: #203c34;
     border-color: #b8beb3;
-    color: #53635b;
+    color: #d8bd91;
 }
 
 /* Next button positioned on the right */
