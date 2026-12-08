@@ -51,7 +51,7 @@ const scenes = {
     },
     guest_scene_one: {
         previous: "starting_decision",
-        img: "",
+        img: "assets/images/guest_scene_one.png",
         heading: "The 'Special Guest",
         context: {
             start_text: "As things settle down, the sounds of friends and family chattering comes to a halt as there's an unexpected ring of the doorbell.",
