@@ -9,7 +9,7 @@
     box-sizing: border-box;
 }
 
-/* body {
+body {
     margin: 0;
     background-color: #f5f2eb;
     background-image: url("../assets/images/background49.png");
@@ -21,15 +21,15 @@
     color: #203c34;
     font-family: Arial, sans-serif;
     line-height: 1.6;
-} */
+}
 
-body {
+/* body {
     margin: 0;
     background-color: #f5f2eb;
     color: #203c34;
     font-family: Arial, sans-serif;
     line-height: 1.6;
-}
+} */
 
 /* Preserve element visibility controlled by JavaScript */
 
